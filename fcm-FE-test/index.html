@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Social App | FCM Test</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">S</div>
+      <div>
+        <p class="eyebrow">SOCIAL APP · DEVELOPER TOOL</p>
+        <h1>Push Notifications</h1>
+        <p class="subtitle">Test Firebase Cloud Messaging in your browser.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 01</p>
+          <h2>Enable notifications</h2>
+        </div>
+        <span class="status-dot" id="statusDot"></span>
+      </div>
+
+      <p class="description">
+        Allow notifications and generate an FCM token for this browser.
+      </p>
+
+      <div class="status-row">
+        <span>Browser permission</span>
+        <strong id="permissionStatus">Checking…</strong>
+      </div>
+
+      <button class="button primary" id="enableBtn">
+        Enable & Generate FCM Token
+      </button>
+
+      <p class="hint" id="setupHint">
+        First, add your Firebase settings to firebase-config.js.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 02</p>
+          <h2>FCM token</h2>
+        </div>
+        <span class="tag">AUTOMATIC</span>
+      </div>
+
+      <p class="description">
+        Your token will be sent automatically to the backend.
+      </p>
+
+      <textarea id="tokenOutput" rows="4" placeholder="Your FCM token will appear here…" readonly></textarea>
+
+      <p class="hint" id="tokenStatus">
+        Waiting for token generation.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 03</p>
+          <h2>Send notification</h2>
+        </div>
+        <span class="tag">BACKEND</span>
+      </div>
+
+      <p class="description">
+        Send a push notification through your backend.
+      </p>
+
+      <label for="notificationTitle">Notification title</label>
+      <input type="text" id="notificationTitle" placeholder="Hello!" />
+
+      <label for="notificationBody">Notification message</label>
+      <textarea id="notificationBody" rows="3" placeholder="Write your notification message..."></textarea>
+
+      <button class="button primary" id="sendBtn" disabled>
+        Send Notification
+      </button>
+
+      <p class="hint" id="sendStatus">
+        Generate your FCM token first.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="step">STEP 04</p>
+          <h2>Incoming messages</h2>
+        </div>
+        <span class="tag live-tag">FOREGROUND</span>
+      </div>
+
+      <p class="description">
+        Messages received while this page is open will appear here.
+      </p>
+
+      <div id="notifications" class="notification-list">
+        <div class="empty-state">No messages received yet.</div>
+      </div>
+    </section>
+
+    <footer>
+      Local FCM test page · Use HTTPS or localhost · Firebase Web SDK
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+.env
+/node_modules
+/src/lib/config/*.json
+/src\lib\config\social-app-f2b40-firebase-adminsdk-fbsvc-0ca9628848.json
+/social-app\fcm-FE-test

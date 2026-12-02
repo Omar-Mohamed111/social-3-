@@ -1,0 +1,58 @@
+import { Request, Response, NextFunction } from "express";
+import { container } from "tsyringe";
+import { TOKENS } from "../di/tokens";
+import { ICacheProvider } from "../../pkg/cache/cache.interface";
+
+// Create a cache middleware
+// TTL = Time To Live (in seconds)
+// Default value: 3600 seconds = 1 hour
+
+const cacheProvider = container.resolve<ICacheProvider>(TOKENS.CacheProvider);
+
+const withCache = (ttl: number = 3600) => {
+  return async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void | Response> => {
+    // Create a unique key for each request
+    // method = [GET/POST/DELETE/...]
+    // originalUrl = http://localhost:3000/[api/posts]
+    const key = `${req.method}:${req.originalUrl}`; // // key = GET:api/posts
+
+    try {
+      // Check if requested data exists in Redis
+      const cached = await cacheProvider.get(key);
+
+      if (cached) {
+        res.setHeader("X-Cache", "HIT");
+        return res.json(JSON.parse(cached));
+      }
+
+      // Save the original Express json method
+      const originalJson = res.json.bind(res);
+
+      // Override res.json to intercept the response
+      res.json = (body: unknown) => {
+        // Cache only [successful responses]
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          cacheProvider
+            .set(key, JSON.stringify(body), ttl)
+            .catch((err: Error) => {
+              console.error("Cache set failed:", err.message);
+            });
+        }
+
+        res.setHeader("X-Cache", "MISS");
+
+        return originalJson(body);
+      };
+
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+};
+
+export default withCache;
